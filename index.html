@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CreateToken.fun.app</title>
+</head>
+<body>
+  <h1>Create Token</h1>
+  <form id="tokenForm">
+    <input type="text" id="name" placeholder="Token Name" required />
+    <input type="text" id="symbol" placeholder="Symbol" required />
+    <input type="number" id="supply" placeholder="Total Supply" required />
+    <button type="submit">Create Token</button>
+  </form>
+  <p id="response"></p>
+  <script>
+    document.getElementById('tokenForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const symbol = document.getElementById('symbol').value;
+      const supply = document.getElementById('supply').value;
+
+      const res = await fetch('http://localhost:8000/create-token', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name, symbol, supply })
+      });
+      const data = await res.json();
+      document.getElementById('response').textContent = data.message || 'Token created.';
+    });
+  </script>
+</body>
+</html>
